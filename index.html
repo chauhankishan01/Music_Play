@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="player-card">
+
+    <div class="top-section">
+      <h2>🎵 Local Music Player</h2>
+      <input type="file" id="fileInput" accept="audio/*" multiple hidden>
+      <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+        Upload Songs
+      </button>
+    </div>
+
+    <div class="now-playing">
+      <div class="song-info">
+        <h3 id="songTitle">No Song Selected</h3>
+        <p id="songDuration">--:--</p>
+      </div>
+    </div>
+
+    <input type="range" id="progressBar" value="0">
+
+    <div class="controls">
+      <button onclick="prevSong()">⏮</button>
+      <button id="playBtn" onclick="playPause()">▶</button>
+      <button onclick="nextSong()">⏭</button>
+    </div>
+
+    <div class="volume-section">
+      🔊
+      <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1">
+    </div>
+
+  </div>
+
+  <div class="playlist">
+    <h3>Playlist</h3>
+    <ul id="songList"></ul>
+  </div>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
